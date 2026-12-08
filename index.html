@@ -781,7 +781,7 @@
       <p class="hero-sub">Hosperai follows every stay on WhatsApp, from the welcome at check-in to the review. If something goes wrong, your team knows in time to fix it. Happy guests leave their review in one tap, and every review gets a reply written for you.</p>
       <div class="hero-btns">
         <a href="" onclick="gtag('event','book_call_click');Calendly.initPopupWidget({url:'https://calendly.com/hosperai-app'});return false;" class="btn-primary">Book a call →</a>
-        <a href="#planes" class="btn-secondary">What's included</a>
+        <a href="#demo-form" class="btn-secondary" onclick="try{gtag('event','demo_cta_click')}catch(_){}">Get a free demo</a>
       </div>
     </div>
     <div class="hv">
@@ -876,6 +876,35 @@
   </div>
 </section>
 
+<!-- DEMO REQUEST -->
+<section id="demo-form" style="padding:20px 0 70px">
+  <div class="container">
+    <div class="fade-in" style="max-width:760px;margin:0 auto;background:var(--white);border:1px solid var(--gray-200);border-radius:22px;padding:34px 30px;box-shadow:0 20px 50px -30px rgba(15,23,42,.25)">
+      <div class="eyebrow" style="text-align:center">Free personalised demo</div>
+      <h2 class="section-title" style="text-align:center;font-size:clamp(24px,3.4vw,34px)">See it with <span style="color:var(--blue)">your hotel's name.</span></h2>
+      <p class="section-sub" style="margin:8px auto 22px;text-align:center">Leave your email and we'll prepare a demo for your hotel, so you can experience it as one of your guests. Free, no commitment.</p>
+      <form id="dr-f" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px" onsubmit="return drSend(event)">
+        <input name="name" placeholder="Your name" autocomplete="name" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="email" type="email" required placeholder="Work email" autocomplete="email" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="hotel" required placeholder="Hotel name" autocomplete="organization" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button type="submit" class="btn-primary" style="border:0;cursor:pointer;justify-content:center;grid-column:1/-1">Get my free demo →</button>
+      </form>
+      <p id="dr-msg" style="text-align:center;margin:14px 0 0;font-size:14.5px;min-height:20px"></p>
+      <p style="text-align:center;margin:4px 0 0;font-size:12.5px;color:var(--gray-500,#64748b)">We only use your email to send you the demo.</p>
+    </div>
+  </div>
+</section>
+<script>
+async function drSend(e){e.preventDefault();const f=e.target,m=document.getElementById('dr-msg'),b=f.querySelector('button');
+ b.disabled=true;m.style.color='';m.textContent='Sending…';
+ try{const r=await fetch('https://app.hosperai.es/api/demo-request',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name:f.name.value,email:f.email.value,hotel:f.hotel.value,website:f.website.value,lang:'en',page:location.pathname})});
+  const j=await r.json();if(!j.ok)throw 0;
+  f.reset();m.style.color='var(--blue)';m.textContent='Thanks! We'll send your personalised demo within 24 hours.';try{gtag('event','demo_request')}catch(_){}}
+ catch(_){m.style.color='#dc2626';m.textContent='Something went wrong. Please try again or write to hosperai.app@gmail.com'}b.disabled=false;return false}
+</script>
+
 <!-- LIVE DEMO -->
 
 <!-- PLANS -->
@@ -886,7 +915,7 @@
       <h2 class="section-title">Start with a <span style="color:var(--blue)">free 30-day pilot.</span></h2>
       <p class="section-sub" style="margin:0 auto">No card, no commitment. We set it up for you and measure the results together.</p>
     </div>
-    <div class="fade-in" style="max-width:900px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px"><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Welcome & in-stay check</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">A welcome at check-in and a quick "how is everything?" during the stay. If something is wrong, your team gets an alert and fixes it before checkout.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">More good reviews, fewer bad ones</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Problems get solved in-house first. Happy guests leave their review in one tap, on Google and the platforms that matter.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Every review answered</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Each new review arrives with the reply ready, in your tone and in the reviewer's language.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Know how guests feel</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Every month, a clear summary of what guests love, what goes wrong and how you compare locally.</div></div></div>
+    <div class="fade-in" style="max-width:900px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px"><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Welcome & in-stay check</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">A welcome at check-in and a quick "how is everything?" during the stay. If something is wrong, your team gets an alert and fixes it before checkout.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">More good reviews, fewer bad ones</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Problems get solved in-house first. Happy guests leave their review in one tap, on Google and the platforms that matter.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Every review answered</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Each new review arrives with the reply ready, in your tone and in the reviewer's language.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Know how guests feel</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Every Monday, a short report by email: what guests love and what keeps going wrong.</div></div></div>
     <p class="plans-note" style="margin-top:26px">We tailor it to your business on a 20-minute call.</p>
     <div style="text-align:center;margin-top:14px"><a href="" onclick="gtag('event','book_call_click');Calendly.initPopupWidget({url:'https://calendly.com/hosperai-app'});return false;" class="btn-primary">Book a call →</a></div>
     <p class="plans-note">Free 30-day pilot · no card · live in 48 hours</p>

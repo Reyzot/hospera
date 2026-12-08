@@ -781,7 +781,7 @@
       <p class="hero-sub">Hosperai acompaña cada estancia por WhatsApp, desde la bienvenida hasta la reseña. Si algo va mal, tu equipo se entera a tiempo de arreglarlo. Los huéspedes contentos dejan su reseña en un toque y cada reseña tiene su respuesta ya escrita.</p>
       <div class="hero-btns">
         <a href="" onclick="gtag('event','book_call_click');Calendly.initPopupWidget({url:'https://calendly.com/hosperai-app'});return false;" class="btn-primary">Agendar llamada →</a>
-        <a href="#planes" class="btn-secondary">Qué incluye</a>
+        <a href="#demo-form" class="btn-secondary" onclick="try{gtag('event','demo_cta_click')}catch(_){}">Demo gratis</a>
       </div>
     </div>
     <div class="hv">
@@ -876,6 +876,35 @@
   </div>
 </section>
 
+<!-- DEMO REQUEST -->
+<section id="demo-form" style="padding:20px 0 70px">
+  <div class="container">
+    <div class="fade-in" style="max-width:760px;margin:0 auto;background:var(--white);border:1px solid var(--gray-200);border-radius:22px;padding:34px 30px;box-shadow:0 20px 50px -30px rgba(15,23,42,.25)">
+      <div class="eyebrow" style="text-align:center">Demo personalizada gratis</div>
+      <h2 class="section-title" style="text-align:center;font-size:clamp(24px,3.4vw,34px)">Míralo con <span style="color:var(--blue)">el nombre de tu hotel.</span></h2>
+      <p class="section-sub" style="margin:8px auto 22px;text-align:center">Déjanos tu email y te preparamos una demo para tu hotel, para que lo vivas como uno de tus huéspedes. Gratis y sin compromiso.</p>
+      <form id="dr-f" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px" onsubmit="return drSend(event)">
+        <input name="name" placeholder="Tu nombre" autocomplete="name" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="email" type="email" required placeholder="Email de trabajo" autocomplete="email" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="hotel" required placeholder="Nombre del hotel" autocomplete="organization" style="padding:13px 14px;border:1px solid var(--gray-200);border-radius:10px;font:inherit;font-size:15px;background:var(--gray-50,#f8fafc);color:var(--gray-900);min-width:0">
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button type="submit" class="btn-primary" style="border:0;cursor:pointer;justify-content:center;grid-column:1/-1">Quiero mi demo gratis →</button>
+      </form>
+      <p id="dr-msg" style="text-align:center;margin:14px 0 0;font-size:14.5px;min-height:20px"></p>
+      <p style="text-align:center;margin:4px 0 0;font-size:12.5px;color:var(--gray-500,#64748b)">Solo usamos tu email para mandarte la demo.</p>
+    </div>
+  </div>
+</section>
+<script>
+async function drSend(e){e.preventDefault();const f=e.target,m=document.getElementById('dr-msg'),b=f.querySelector('button');
+ b.disabled=true;m.style.color='';m.textContent='Enviando…';
+ try{const r=await fetch('https://app.hosperai.es/api/demo-request',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name:f.name.value,email:f.email.value,hotel:f.hotel.value,website:f.website.value,lang:'es',page:location.pathname})});
+  const j=await r.json();if(!j.ok)throw 0;
+  f.reset();m.style.color='var(--blue)';m.textContent='¡Gracias! Te mandamos tu demo personalizada en menos de 24 horas.';try{gtag('event','demo_request')}catch(_){}}
+ catch(_){m.style.color='#dc2626';m.textContent='Algo ha fallado. Inténtalo de nuevo o escribe a hosperai.app@gmail.com'}b.disabled=false;return false}
+</script>
+
 <!-- LIVE DEMO -->
 
 <!-- PLANS -->
@@ -886,7 +915,7 @@
       <h2 class="section-title">Empieza con un <span style="color:var(--blue)">piloto gratis de 30 días.</span></h2>
       <p class="section-sub" style="margin:0 auto">Sin tarjeta ni compromiso. Lo configuramos por ti y medimos los resultados juntos.</p>
     </div>
-    <div class="fade-in" style="max-width:900px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px"><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Bienvenida y control en la estancia</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Bienvenida al check-in y un "¿qué tal todo?" durante la estancia. Si algo va mal, tu equipo recibe un aviso y lo arregla antes del check-out.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Más reseñas buenas, menos malas</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Los problemas se resuelven antes dentro del hotel. Los huéspedes contentos dejan su reseña en un toque, en Google y donde importa.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Todas respondidas</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Cada reseña nueva llega con la respuesta lista, en tu tono y en el idioma de quien escribe.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Sabes cómo se sienten</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Cada mes, un resumen claro de lo que gusta, lo que falla y cómo vas frente a tu zona.</div></div></div>
+    <div class="fade-in" style="max-width:900px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px"><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Bienvenida y control en la estancia</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Bienvenida al check-in y un "¿qué tal todo?" durante la estancia. Si algo va mal, tu equipo recibe un aviso y lo arregla antes del check-out.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Más reseñas buenas, menos malas</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Los problemas se resuelven antes dentro del hotel. Los huéspedes contentos dejan su reseña en un toque, en Google y donde importa.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Todas respondidas</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Cada reseña nueva llega con la respuesta lista, en tu tono y en el idioma de quien escribe.</div></div><div style="background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:22px 22px 20px"><div style="font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:6px">Sabes cómo se sienten</div><div style="font-size:14.5px;line-height:1.5;color:var(--gray-600)">Cada lunes, un informe corto por email: lo que gusta y lo que sigue fallando.</div></div></div>
     <p class="plans-note" style="margin-top:26px">Lo adaptamos a tu negocio en una llamada de 20 minutos.</p>
     <div style="text-align:center;margin-top:14px"><a href="" onclick="gtag('event','book_call_click');Calendly.initPopupWidget({url:'https://calendly.com/hosperai-app'});return false;" class="btn-primary">Reservar llamada →</a></div>
     <p class="plans-note">Piloto gratis de 30 días · sin tarjeta · funcionando en 48 horas</p>
