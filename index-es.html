@@ -21,7 +21,7 @@
   })();
 </script>
 <title>Hosperai — La experiencia del huésped por WhatsApp, del check-in a la reseña</title>
-<meta name="description" content="Hosperai acompaña cada estancia por WhatsApp: bienvenida al check-in, un control durante la estancia que avisa al equipo si algo va mal, petición de reseña en un toque al salir y respuesta a cada reseña. En marcha en 48 horas, sin permanencia.">
+<meta name="description" content="Hosperai atiende a tus huéspedes por WhatsApp, 24 h y en su idioma. Responde sus preguntas, ofrece late check-out y extras, avisa a tu equipo si algo falla y pide la reseña a quien se va contento.">
 <meta name="author" content="Andreu Rey — Hosperai">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://hosperai.es/index-es.html">
@@ -31,7 +31,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hosperai.es/index-es.html">
 <meta property="og:title" content="Hosperai — La experiencia del huésped por WhatsApp, del check-in a la reseña">
-<meta property="og:description" content="Sabe cómo se siente cada huésped antes de que escriba la reseña. Menos reseñas malas, más buenas y todas respondidas.">
+<meta property="og:description" content="Gana más con los mismos huéspedes. Y con menos trabajo.">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://hosperai.es/media/og-hosperai.jpg?v=1204">
 <meta property="og:image:width" content="1200">
@@ -757,8 +757,8 @@
     <div style="display:flex;align-items:center;gap:10px;">
       <div class="lang-switch">
         <svg class="lang-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <a href="index.html" class="ls-opt" id="ls-en">EN</a>
-        <a href="index-es.html" class="ls-opt active" id="ls-es">ES</a>
+        <a href="index.html" class="ls-opt" id="ls-en" onclick="try{localStorage.setItem('hosperai-lang','en')}catch(e){}">EN</a>
+        <a href="index-es.html" class="ls-opt active" id="ls-es" onclick="try{localStorage.setItem('hosperai-lang','es')}catch(e){}">ES</a>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -776,9 +776,9 @@
   <div class="hero-glow hero-glow-2"></div>
   <div class="hero2">
     <div>
-      <div class="hero-tag"><span class="hero-dot"></span>Seguimiento de la experiencia del huésped por WhatsApp</div>
-      <h1>Sabe cómo se siente cada huésped.<br><span class="blue">Antes de que escriba la reseña.</span></h1>
-      <p class="hero-sub">Hosperai acompaña cada estancia por WhatsApp, desde la bienvenida hasta la reseña. Si algo va mal, tu equipo se entera a tiempo de arreglarlo. Los huéspedes contentos dejan su reseña en un toque y cada reseña tiene su respuesta ya escrita.</p>
+      <div class="hero-tag"><span class="hero-dot"></span>Asistente de WhatsApp para hoteles y apartamentos</div>
+      <h1>Gana más con los mismos huéspedes.<br><span class="blue">Y con menos trabajo.</span></h1>
+      <p class="hero-sub">Hosperai atiende a tus huéspedes por WhatsApp, 24 h y en su idioma. Responde sus preguntas, ofrece late check-out y extras, avisa a tu equipo si algo falla y pide la reseña a quien se va contento.</p>
       <div class="hero-btns">
         <a href="" onclick="gtag('event','book_call_click');Calendly.initPopupWidget({url:'https://calendly.com/hosperai-app'});return false;" class="btn-primary">Agendar llamada →</a>
         <a href="#demo-form" class="btn-secondary" onclick="try{gtag('event','demo_cta_click')}catch(_){}">Demo gratis</a>
@@ -788,7 +788,7 @@
       <div class="pd-phone"><div class="pd-screen"><div class="pd-island"></div>
         <div class="pd-status"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><svg width="15" height="10" viewBox="0 0 17 11" fill="#111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span style="font-size:11px">5G</span><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="#111"/></svg></span></div>
         <div class="pd-head"><img src="assets/logo-icon-clean.png" alt=""><div><b>Hosperai</b><span>business account</span></div></div>
-        <div class="pd-chat" style="overflow:hidden"><div class="pd-day">HOY</div><div class="pd-b" style="font-size:12.5px;padding-bottom:6px">¡Hola María! ¿Qué tal tu estancia en <b>Hotel Aurora</b>? Si algo no está perfecto, responde aquí y lo solucionamos enseguida.<span class="t">19:02</span><span style="display:block;margin-top:8px;padding:7px 0;border-top:1px solid #e9edef;text-align:center;color:#027eb5;font-weight:600">Todo genial</span><span style="display:block;margin-top:8px;padding:7px 0;border-top:1px solid #e9edef;text-align:center;color:#027eb5;font-weight:600">Algo no va bien</span></div><div class="pd-b me" style="font-size:12.5px">Todo genial 👍<span class="t">19:05</span></div></div>
+        <div class="pd-chat" style="overflow:hidden"><div class="pd-day">HOY</div><div class="pd-b me" style="font-size:12.5px">¿Mañana podemos salir un poco más tarde?<span class="t">19:05</span></div><div class="pd-b" style="font-size:12.5px">¡Claro! 😊 Late check-out hasta las <b>13:00 por 30 €</b>. Responde 1 y lo dejamos reservado.<span class="t">19:05</span></div><div class="pd-b me" style="font-size:12.5px">1, ¡gracias!<span class="t">19:05</span></div><div class="pd-b" style="font-size:12.5px">¡Hecho! 🙌 Late check-out hasta las 13:00. Recepción te lo confirma enseguida.<span class="t">19:05</span></div></div>
       </div></div>
       <div class="hv-card">
         <div class="g"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4285F4"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><b>María T.</b> · ahora mismo</div>
